@@ -1,0 +1,43 @@
+name: Bot PR
+description: Open or update a pull request as dylan-botler[bot]
+
+inputs:
+  token:
+    description: GitHub App token for the repository
+    required: true
+  branch:
+    description: Pull request branch
+    required: true
+  title:
+    description: Pull request title and commit message
+    required: true
+  body:
+    description: Pull request body
+    required: true
+  path:
+    description: Path to the checkout, defaults to the workspace
+  add-paths:
+    description: Paths to commit, defaults to all changes
+  base:
+    description: Base branch, defaults to the one checked out
+  automerge:
+    description: Whether to add the automerge label
+    default: 'false'
+
+runs:
+  using: composite
+  steps:
+    - uses: peter-evans/create-pull-request@v8
+      with:
+        token: ${{ inputs.token }}
+        path: ${{ inputs.path }}
+        add-paths: ${{ inputs.add-paths }}
+        base: ${{ inputs.base }}
+        branch: ${{ inputs.branch }}
+        delete-branch: true
+        labels: ${{ inputs.automerge == 'true' && 'automerge' || '' }}
+        commit-message: ${{ inputs.title }}
+        title: ${{ inputs.title }}
+        body: ${{ inputs.body }}
+        author: dylan-botler[bot] <230545208+dylan-botler[bot]@users.noreply.github.com>
+        committer: dylan-botler[bot] <230545208+dylan-botler[bot]@users.noreply.github.com>
