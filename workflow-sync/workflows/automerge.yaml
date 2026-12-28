@@ -33,7 +33,7 @@ jobs:
           echo "sha=$SHA" >> "$GITHUB_OUTPUT"
 
       - name: Required Checks
-        uses: RoryQ/required-checks@3ffb00310634d8b2c532446f0da034ea91ac3562 # v1.3.2
+        uses: RoryQ/required-checks@v1.3.2
         with:
           version: v1.3.2
           required_workflow_patterns: |
