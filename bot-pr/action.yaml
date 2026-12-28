@@ -1,9 +1,9 @@
 name: Bot PR
-description: Open or update a pull request as dylan-botler[bot]
+description: Open or update a pull request as dylanbotler
 
 inputs:
   token:
-    description: GitHub App token for the repository
+    description: Token for the repository
     required: true
   branch:
     description: Pull request branch
@@ -39,5 +39,5 @@ runs:
         commit-message: ${{ inputs.title }}
         title: ${{ inputs.title }}
         body: ${{ inputs.body }}
-        author: dylan-botler[bot] <230545208+dylan-botler[bot]@users.noreply.github.com>
-        committer: dylan-botler[bot] <230545208+dylan-botler[bot]@users.noreply.github.com>
+        author: dylanbotler <374617919+dylanbotler@users.noreply.github.com>
+        committer: dylanbotler <374617919+dylanbotler@users.noreply.github.com>
