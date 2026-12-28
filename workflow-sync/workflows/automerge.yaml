@@ -35,6 +35,7 @@ jobs:
       - name: Required Checks
         uses: RoryQ/required-checks@v1.3.2
         with:
+          version: v1.3.2
           required_workflow_patterns: |
             [[- range .Checks ]]
             - [[ . ]]
